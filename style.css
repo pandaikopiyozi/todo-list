@@ -1,0 +1,906 @@
+/* ==========================================================================
+   STYLE.CSS - Modern To-Do List Application
+   Konsep: Dreamy Purple Galaxy & Twinkling Stars (Bintang Berkelip)
+   Nuansa: Ungu Lavender & Violet Berwarna (Bukan Polos Putih) dengan Animasi Bintang
+   Dibuat menggunakan CSS Murni (Vanilla CSS) tanpa framework
+   ========================================================================== */
+
+/* --- 1. CSS Custom Properties (Design System) --- */
+:root {
+  /* Nuansa Ungu & Lavender Cerah */
+  --primary-purple: #8b5cf6;        /* Ungu violet bercahaya */
+  --primary-purple-dark: #6d28d9;   /* Ungu pekat untuk kontras tombol */
+  --primary-purple-hover: #7c3aed;
+  --light-lavender: #f3e8ff;        /* Lavender muda */
+  --soft-lavender: #faf5ff;         /* Pastel lavender */
+  --purple-border: #d8b4fe;         /* Border ungu halus */
+  --purple-glow: rgba(139, 92, 246, 0.45); /* Efek glow ungu */
+  --gold-star: #fbbf24;             /* Aksen bintang berkilau */
+
+  /* Warna Teks & Kartu */
+  --card-gradient: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 244, 255, 0.95) 50%, rgba(240, 230, 255, 0.97) 100%);
+  --card-border: rgba(216, 180, 254, 0.65);
+  --text-main: #2e1065;             /* Deep violet text */
+  --text-muted: #6b7280;
+  --text-light: #9ca3af;
+  
+  /* Status & Aksi */
+  --danger-color: #f43f5e;
+  --danger-bg: #fff1f2;
+  --success-color: #10b981;
+  --edit-color: #3b82f6;
+  --edit-bg: #eff6ff;
+
+  /* Geometri & Bayangan */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+  --shadow-card: 0 25px 60px -15px rgba(46, 16, 101, 0.4), 0 0 45px rgba(139, 92, 246, 0.25);
+  --shadow-item: 0 4px 14px rgba(124, 58, 237, 0.08);
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- 2. CSS Reset & Base Styling --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Latar belakang nuansa ungu galaksi malam berbintang yang kaya warna */
+  background: linear-gradient(135deg, #190933 0%, #2e1065 35%, #4c1d95 70%, #1e093d 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 16px;
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- 3. Efek Latar Belakang: Cahaya Kosmik & Bintang Berkelip --- */
+.bg-cosmic-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  animation: floatOrb 18s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, #a855f7 0%, #7c3aed 60%, transparent 80%);
+  top: -10%;
+  left: 10%;
+  animation-duration: 22s;
+}
+
+.orb-2 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, #c084fc 0%, #6366f1 60%, transparent 80%);
+  bottom: -15%;
+  right: 5%;
+  animation-duration: 26s;
+}
+
+.orb-3 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, #ec4899 0%, #8b5cf6 70%, transparent 80%);
+  top: 45%;
+  left: -8%;
+  opacity: 0.35;
+  animation-duration: 16s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 30px) scale(1.1); }
+  100% { transform: translate(-30px, -20px) scale(0.95); }
+}
+
+/* Container Bintang Animasi */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Elemen Bintang Berkelip (Twinkling Star) */
+.star {
+  position: absolute;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffffff, 0 0 16px #c084fc;
+  animation: twinkle linear infinite;
+}
+
+/* Bintang Bentuk Kilau 4-Sudut (Sparkle Star ✨) */
+.sparkle-star {
+  position: absolute;
+  color: #ffffff;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px #d8b4fe) drop-shadow(0 0 12px #a855f7);
+  animation: sparkleRotate ease-in-out infinite alternate;
+}
+
+/* Animasi Kelap-Kelip Bintang */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+    box-shadow: 0 0 12px #ffffff, 0 0 20px #e9d5ff, 0 0 28px #a855f7;
+  }
+}
+
+/* Animasi Bintang Berputar & Bersinar Lembut */
+@keyframes sparkleRotate {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+  100% {
+    opacity: 0.4;
+    transform: scale(0.7) rotate(90deg);
+  }
+}
+
+/* Bintang Jatuh (Shooting Star) */
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(192, 132, 252, 0.6), transparent);
+  transform: rotate(-35deg);
+  opacity: 0;
+  border-radius: 999px;
+  filter: drop-shadow(0 0 6px #ffffff);
+  animation: shoot 8s ease-in-out infinite;
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) rotate(-35deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+    transform: translateX(-400px) translateY(250px) rotate(-35deg);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --- 4. Wrapper & Card Utama (Frosted Lavender Glass) --- */
+.app-wrapper {
+  width: 100%;
+  max-width: 630px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 2; /* Di atas bintang background */
+  animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.todo-card {
+  width: 100%;
+  background: var(--card-gradient);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1.5px solid var(--card-border);
+  padding: 38px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+}
+
+/* Aksen Kilau Halus di Atas Card */
+.todo-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30px;
+  right: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), #d8b4fe, transparent);
+  border-radius: var(--radius-full);
+}
+
+/* --- 5. Header Section --- */
+.todo-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  color: var(--primary-purple-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(196, 181, 253, 0.5);
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.15);
+}
+
+.badge-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.app-title {
+  font-size: 2.15rem;
+  font-weight: 800;
+  /* Gradien judul ungu ke violet */
+  background: linear-gradient(135deg, #2e1065 0%, #5b21b6 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+}
+
+.app-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin-top: -6px;
+  font-weight: 500;
+}
+
+/* Info Card (Date & Motivational Quote) */
+.info-card {
+  margin-top: 6px;
+  background: linear-gradient(135deg, #f5f0ff 0%, #ede5ff 100%);
+  border: 1px solid var(--purple-border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.05);
+}
+
+.date-section,
+.quote-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--primary-purple-dark);
+  flex-shrink: 0;
+}
+
+.quote-icon {
+  color: #eab308; /* Kuning emas bintang motivasi */
+}
+
+.date-text {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #581c87;
+}
+
+.quote-text {
+  font-size: 0.84rem;
+  color: #4b5563;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Progress Bar */
+.progress-container {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.progress-label {
+  color: #5b21b6;
+}
+
+.progress-percent {
+  color: var(--primary-purple-dark);
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 9px;
+  background-color: #ede9fe;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.progress-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #c084fc 0%, #8b5cf6 50%, #6d28d9 100%);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+  transition: width var(--transition-normal);
+}
+
+/* --- 6. Input Form Section --- */
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 2px solid #ddd6fe;
+  border-radius: var(--radius-md);
+  padding: 6px 8px 6px 18px;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.08);
+}
+
+.input-group:focus-within {
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25), 0 4px 18px rgba(124, 58, 237, 0.15);
+}
+
+.task-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.96rem;
+  color: var(--text-main);
+  background: transparent;
+  font-weight: 500;
+}
+
+.task-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Tombol Primary */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #9333ea 0%, #581c87 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.input-error-msg {
+  color: var(--danger-color);
+  font-size: 0.8rem;
+  min-height: 18px;
+  padding-left: 4px;
+  font-weight: 600;
+}
+
+/* --- 7. Filter Tabs Section --- */
+.filter-section {
+  display: flex;
+  align-items: center;
+}
+
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  background: #ede9fe;
+  border: 1px solid #ddd6fe;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  width: 100%;
+  gap: 4px;
+}
+
+.filter-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #6b21a8;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+  color: #4c1d95;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.filter-btn.active {
+  background-color: #ffffff;
+  color: #5b21b6;
+  box-shadow: 0 2px 10px rgba(109, 40, 217, 0.16);
+}
+
+.tab-badge {
+  font-size: 0.72rem;
+  background-color: #ddd6fe;
+  color: #5b21b6;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.filter-btn.active .tab-badge {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  color: #ffffff;
+}
+
+/* --- 8. Task List Section --- */
+.list-section {
+  min-height: 140px;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Item Kartu Tugas (Nuansa Lavender Lembut dengan Efek Hover Berwarna) */
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #faf7ff 100%);
+  border: 1.5px solid #ede9fe;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-item);
+  transition: all var(--transition-fast);
+  animation: slideUp 0.3s ease-out;
+}
+
+.task-item:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.14);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ffffff 0%, #f5efff 100%);
+}
+
+/* Checkbox Custom */
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.checkbox-container {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-checkbox {
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.custom-checkbox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.custom-checkbox svg {
+  width: 14px;
+  height: 14px;
+  color: #ffffff;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.25s ease-in-out;
+}
+
+.task-checkbox:checked + .custom-checkbox {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  border-color: #7c3aed;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
+}
+
+.task-checkbox:checked + .custom-checkbox svg {
+  stroke-dashoffset: 0;
+}
+
+/* Teks Tugas & Efek Selesai */
+.task-title {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  word-break: break-word;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  user-select: none;
+}
+
+.task-item.completed {
+  background: linear-gradient(135deg, #f8f6fc 0%, #f1edf9 100%);
+  border-color: #e2e8f0;
+  opacity: 0.85;
+}
+
+.task-item.completed .task-title {
+  color: #94a3b8;
+  text-decoration: line-through;
+  text-decoration-color: #a78bfa;
+}
+
+/* Tombol Aksi (Edit & Delete) */
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.85;
+  transition: opacity var(--transition-fast);
+}
+
+.task-item:hover .task-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.edit-btn {
+  color: #64748b;
+}
+
+.edit-btn:hover {
+  background-color: var(--edit-bg);
+  color: var(--edit-color);
+}
+
+.delete-btn {
+  color: #64748b;
+}
+
+.delete-btn:hover {
+  background-color: var(--danger-bg);
+  color: var(--danger-color);
+}
+
+.action-icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* Mode Edit Inline */
+.edit-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  border: 2px solid var(--primary-purple);
+  border-radius: var(--radius-sm);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+  background: #ffffff;
+}
+
+.edit-save-btn,
+.edit-cancel-btn {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.edit-save-btn {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  color: #ffffff;
+}
+
+.edit-cancel-btn {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 16px;
+  text-align: center;
+  color: #64748b;
+  animation: fadeIn 0.4s ease;
+}
+
+.empty-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  color: #7c3aed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.2);
+}
+
+.empty-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.empty-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #3b0764;
+  margin-bottom: 4px;
+}
+
+.empty-subtitle {
+  font-size: 0.88rem;
+  color: #64748b;
+  max-width: 320px;
+}
+
+/* --- 9. Footer Section --- */
+.todo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1.5px solid #ede9fe;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+.remaining-count {
+  font-weight: 800;
+  color: #6d28d9;
+}
+
+.btn-text-danger {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.btn-text-danger:hover {
+  background-color: var(--danger-bg);
+  color: var(--danger-color);
+}
+
+.btn-icon-sm {
+  width: 15px;
+  height: 15px;
+}
+
+/* App Credit */
+.app-credit {
+  font-size: 0.82rem;
+  color: #e9d5ff; /* Teks terang di atas latar belakang galaksi */
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* --- 10. Keyframe Animations --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animasi saat menghapus item */
+.task-item.removing {
+  opacity: 0;
+  transform: translateX(35px) scale(0.95);
+  transition: all 0.25s ease-out;
+}
+
+/* --- 11. Responsiveness (Mobile Friendly) --- */
+@media (max-width: 640px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .todo-card {
+    padding: 24px 18px;
+    border-radius: 22px;
+    gap: 20px;
+  }
+
+  .app-title {
+    font-size: 1.65rem;
+  }
+
+  .app-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .info-card {
+    padding: 12px 14px;
+  }
+
+  .input-group {
+    padding: 4px 6px 4px 14px;
+  }
+
+  .btn-primary span {
+    display: none; /* Icon-only di layar ponsel kecil */
+  }
+
+  .btn-primary {
+    padding: 10px 14px;
+  }
+
+  .filter-btn {
+    font-size: 0.8rem;
+    padding: 6px 8px;
+  }
+
+  .tab-badge {
+    padding: 1px 5px;
+    font-size: 0.68rem;
+  }
+
+  .todo-footer {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .footer-right {
+    display: flex;
+    justify-content: center;
+  }
+}
